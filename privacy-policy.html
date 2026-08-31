@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PipLock AI — Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #1a1a2e; line-height: 1.7; }
+    h1 { color: #0f3460; border-bottom: 2px solid #e94560; padding-bottom: 10px; }
+    h2 { color: #0f3460; margin-top: 36px; }
+    a { color: #e94560; }
+    .updated { color: #888; font-size: 0.9em; }
+    .highlight { background: #fff3cd; padding: 12px 16px; border-left: 4px solid #ffc107; border-radius: 4px; margin: 20px 0; }
+  </style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="updated">Last updated: August 31, 2026</p>
+
+<p>This Privacy Policy explains how <strong>PipLock AI</strong> ("we", "our", or "the app") collects, uses, and protects your information when you use our Android application.</p>
+
+<div class="highlight">
+  <strong>Summary:</strong> We collect only what is necessary to deliver the service. We do not sell your data. We do not store your broker credentials.
+</div>
+
+<h2>1. Who We Are</h2>
+<p>PipLock AI is a risk management tool for traders. It is not a financial advisory service. The app helps you enforce your own self-set trading rules through automated locks and AI-generated guidance.</p>
+
+<h2>2. Information We Collect</h2>
+
+<h3>2.1 Account Data</h3>
+<ul>
+  <li>Email address (used for authentication via Supabase Auth)</li>
+  <li>Account preferences: language, account mode (personal/challenge), trading rules you configure</li>
+  <li>Subscription tier (free or Pro)</li>
+</ul>
+
+<h3>2.2 Trading Activity Data</h3>
+<ul>
+  <li>Killswitch events (timestamp, reason, duration) — stored to show you your history</li>
+  <li>Challenge parameters you manually enter (account size, targets, style)</li>
+  <li>AI-generated plans (stored in your account so you can resume sessions)</li>
+  <li>Chat history with the AI Planner (stored locally on your device and in your account)</li>
+</ul>
+
+<h3>2.3 Broker Connection Data (if you use EA integration)</h3>
+<ul>
+  <li>If you connect a MetaTrader 5 Expert Advisor, the EA sends us: account equity, daily P&amp;L, number of open positions, and a webhook secret you generate</li>
+  <li><strong>We never receive your broker login credentials, passwords, or the ability to execute trades</strong></li>
+  <li>This data is used solely to trigger Killswitch events when your rules are exceeded</li>
+</ul>
+
+<h3>2.4 Accessibility Service Data (if enabled)</h3>
+<ul>
+  <li>PipLock AI optionally uses the Android Accessibility Service to detect when a broker app (e.g. MetaTrader 5) is in use</li>
+  <li>The Accessibility Service reads only the names of foreground apps to detect broker activity. It does not read screen content, text fields, passwords, or any other on-screen information</li>
+  <li>This data is processed locally on your device and is never transmitted to our servers</li>
+  <li>You can disable this at any time in Android Settings → Accessibility</li>
+</ul>
+
+<h3>2.5 Device &amp; Usage Data</h3>
+<ul>
+  <li>Firebase Cloud Messaging token (for push notifications — news alerts, session reminders)</li>
+  <li>App crash reports (if any, via standard Android mechanisms)</li>
+</ul>
+
+<h2>3. How We Use Your Information</h2>
+<ul>
+  <li>To authenticate you and maintain your account</li>
+  <li>To enforce the trading rules you set (Killswitch logic)</li>
+  <li>To generate and store AI trading plans (via Groq API — see Section 5)</li>
+  <li>To send you push notifications you have opted into</li>
+  <li>To process subscription payments (via RevenueCat and Google Play Billing)</li>
+</ul>
+
+<h2>4. Data Storage &amp; Security</h2>
+<ul>
+  <li>Your data is stored on <strong>Supabase</strong> (PostgreSQL), hosted on servers in the EU/US. Supabase applies Row Level Security — you can only access your own data</li>
+  <li>Data is encrypted in transit (HTTPS/TLS) and at rest</li>
+  <li>We retain your data for as long as your account is active. You can delete your account and all associated data at any time from Settings → Account</li>
+</ul>
+
+<h2>5. Third-Party Services</h2>
+<table border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse; width:100%;">
+  <tr style="background:#f0f0f0;"><th>Service</th><th>Purpose</th><th>Data shared</th><th>Privacy Policy</th></tr>
+  <tr><td>Supabase</td><td>Database, authentication</td><td>Account data, trading data</td><td><a href="https://supabase.com/privacy">supabase.com/privacy</a></td></tr>
+  <tr><td>Groq</td><td>AI plan generation (chat)</td><td>Your challenge parameters and chat messages</td><td><a href="https://groq.com/privacy-policy">groq.com/privacy-policy</a></td></tr>
+  <tr><td>Firebase (Google)</td><td>Push notifications</td><td>FCM device token</td><td><a href="https://policies.google.com/privacy">policies.google.com/privacy</a></td></tr>
+  <tr><td>RevenueCat</td><td>Subscription management</td><td>Purchase history, subscription status</td><td><a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></td></tr>
+  <tr><td>Finnhub</td><td>Economic calendar (news alerts)</td><td>No personal data</td><td><a href="https://finnhub.io/privacy">finnhub.io/privacy</a></td></tr>
+</table>
+
+<h2>6. Your Rights</h2>
+<p>Under GDPR and applicable data protection laws, you have the right to:</p>
+<ul>
+  <li><strong>Access</strong> your data — request a copy of all data we hold about you</li>
+  <li><strong>Rectification</strong> — correct inaccurate data</li>
+  <li><strong>Erasure</strong> — delete your account and all data ("right to be forgotten")</li>
+  <li><strong>Portability</strong> — receive your data in a machine-readable format</li>
+  <li><strong>Withdraw consent</strong> — disable notifications or Accessibility Service at any time</li>
+</ul>
+<p>To exercise any of these rights, contact us at: <strong>privacy@piplock.app</strong></p>
+
+<h2>7. Children's Privacy</h2>
+<p>PipLock AI is intended for adults (18+) who engage in financial trading. We do not knowingly collect data from persons under 18. If you believe a minor has created an account, contact us immediately.</p>
+
+<h2>8. Changes to This Policy</h2>
+<p>We may update this Privacy Policy. We will notify you via in-app notification or email when material changes are made. Continued use of the app after changes constitutes acceptance.</p>
+
+<h2>9. Contact</h2>
+<p>For any privacy-related questions:<br>
+Email: <strong>privacy@piplock.app</strong></p>
+
+<hr style="margin-top:40px;" />
+<p style="color:#888; font-size:0.85em;">PipLock AI · Android Application · &copy; 2026</p>
+
+</body>
+</html>
